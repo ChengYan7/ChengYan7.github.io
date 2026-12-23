@@ -1,0 +1,25 @@
+---
+---
+
+@charset "utf-8";
+
+@use "variables" with (
+  $max-content-width: {{ site.max_width }},
+  // Site accent: teal, lighter in dark mode
+  $purple-color: #00796b,
+  $cyan-color: #26a69a
+);
+
+// al-folio theme
+@use "themes";
+@use "layout";
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// This site: _sass/_custom.scss
+@use "custom";

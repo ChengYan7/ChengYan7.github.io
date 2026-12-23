@@ -1,0 +1,6 @@
+# Badge colors, looked up by the `abbr` field of an entry in _bibliography/papers.bib
+"AAAI":
+  color: "#00529B"
+
+"NeurIPS":
+  color: "#7B3FA0"

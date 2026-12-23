@@ -1,0 +1,72 @@
+# Site
+title: Cheng Yan
+first_name: Cheng
+last_name: Yan
+description: >
+  Cheng Yan is a Ph.D. candidate at Delft University of Technology working on foundation models for structured data, meta-learning, and scaling laws.
+keywords: Cheng Yan, foundation models, structured data, meta-learning, learning curves, scaling laws
+footer_text: >
+  Powered by <a href="https://jekyllrb.com/">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
+  Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.
+lang: en
+icon: favicon.png # browser tab icon: an image name in /assets/img/, or an emoji
+url: https://chengyan7.github.io
+baseurl:
+
+# Layout
+max_width: 800px
+navbar_fixed: true
+footer_fixed: false
+enable_navbar_social: true
+enable_darkmode: true
+
+# Build
+theme: al_folio_core
+plugins:
+  - al_icons # the theme checks for this name before loading the icon fonts
+include: ["_pages"]
+exclude: [LICENSE]
+sass:
+  style: compressed
+  sourcemap: never
+
+# Publications (_bibliography/papers.bib, rendered by _layouts/bib.liquid)
+scholar:
+  last_name: [Yan] # this author gets underlined
+  first_name: [Cheng, C.]
+  bibliography: papers.bib
+  bibliography_template: bib
+  sort_by: year
+  order: descending
+
+# Responsive photo; needs ImageMagick on PATH
+imagemagick:
+  enabled: true
+  widths: [480, 800]
+  input_directories: [assets/img/]
+  input_formats: [".jpg", ".jpeg", ".png"]
+  output_formats:
+    webp: "-auto-orient -quality 85"
+
+# Fonts and icons
+third_party_libraries:
+  fontawesome:
+    integrity:
+      css: "sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c="
+    url:
+      css: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css"
+  google_fonts:
+    url:
+      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+
+# Required by the al-folio theme (it warns when these are missing)
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio

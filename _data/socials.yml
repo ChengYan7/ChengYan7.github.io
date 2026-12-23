@@ -1,0 +1,9 @@
+# this file contains the social media links and usernames of the author
+# the socials will be displayed in the order they are defined here
+# for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
+email: c.yan-1@tudelft.nl
+scholar_userid:
+  value: N2jYXHgAAAAJ
+  logo: fa-brands fa-google-scholar # the theme's default is the old "g" logo
+github_username: ChengYan7
+linkedin_username: chengyan97

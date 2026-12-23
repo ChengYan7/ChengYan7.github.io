@@ -1,0 +1,43 @@
+---
+---
+{% assign buttons = 'pdf,code,data,poster,slides,website' | split: ',' %}
+<div id="{{ entry.key }}">
+  <div class="title">{{ entry.title }}</div>
+
+  <div class="author">
+    {% for author in entry.author_array -%}
+      {%- if forloop.last and forloop.length > 1 %}and {% endif -%}
+      {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+        <em>{{ author.first }} {{ author.last }}</em>
+      {%- else -%}
+        {{ author.first }} {{ author.last }}
+      {%- endif -%}
+      {%- if forloop.last == false and forloop.length > 2 %},{% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="periodical">
+    <em>
+      {%- if entry.pubstate == 'forthcoming' %}To appear at the {% elsif entry.booktitle %}In {% endif -%}
+      {{- entry.booktitle | default: entry.journal -}}
+    </em>, {{ entry.year }}
+  </div>
+
+  <div class="links">
+    {% if entry.badge %}
+      {% assign color = site.data.venues[entry.abbr].color | default: 'var(--global-theme-color)' %}
+      {% if entry.badge_url %}
+        <a href="{{ entry.badge_url }}" class="venue-badge" style="background-color: {{ color }}">{{ entry.badge }}</a>
+      {% else %}
+        <span class="venue-badge" style="background-color: {{ color }}">{{ entry.badge }}</span>
+      {% endif %}
+    {% endif %}
+    {% for button in buttons %}
+      {% assign link = entry[button] %}
+      {% if link %}
+        {% unless link contains '://' %}{% assign link = link | prepend: '/assets/pdf/' | relative_url %}{% endunless %}
+        <a href="{{ link }}" class="btn btn-sm z-depth-0">{{ button }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

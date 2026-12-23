@@ -1,0 +1,180 @@
+/*******************************************************************************
+ * Homepage styles for this site (local file, not part of the al-folio theme)
+ ******************************************************************************/
+
+:root {
+  --muted-text-color: #6b6b6b;
+}
+
+html[data-theme="dark"] {
+  --muted-text-color: #c4c4c4;
+}
+
+// Header row: icons on the left, "about" and the theme toggle on the right
+.navbar .navbar-brand.social {
+  display: flex;
+  gap: 0.8rem;
+  margin-left: -3px;
+}
+
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 500;
+}
+
+#light-toggle {
+  width: 44px;
+  height: 40px;
+  transform: none;
+}
+
+.navbar .navbar-menu-list {
+  align-items: center;
+}
+
+// One nav item fits on a phone, so show it instead of the hamburger menu
+@media (max-width: 575.98px) {
+  .navbar .navbar-toggler {
+    display: none;
+  }
+
+  // The theme hides the menu with !important inside a CSS layer; only an earlier layer can override that
+  @layer theme {
+    .navbar .navbar-collapse {
+      display: flex !important;
+    }
+  }
+
+  .navbar .navbar-collapse {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .navbar .navbar-menu-list {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .navbar .navbar-nav .nav-link {
+    padding: 0.5rem;
+  }
+}
+
+.post-header .desc {
+  margin-bottom: 28px;
+}
+
+.about-photo {
+  width: 200px;
+  margin: 0 auto 1.25rem;
+
+  // Keeps the photo a circle even if the file is not square
+  img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+}
+
+.about-text,
+.about-job {
+  text-align: justify;
+}
+
+.about-job strong,
+.publications ol.bibliography li .title {
+  font-weight: 500;
+}
+
+@media (min-width: 576px) {
+  .about-photo {
+    float: right;
+    width: 30%;
+    margin: 3rem 0 0 3rem;
+  }
+
+  // Keeps the text in its own column instead of wrapping under the photo
+  .about-text {
+    overflow: hidden;
+  }
+
+  .about-job {
+    clear: both;
+  }
+}
+
+#selected-publications {
+  margin-top: 40px;
+}
+
+.publications-note {
+  color: var(--muted-text-color);
+
+  a {
+    font-weight: 400;
+  }
+}
+
+.publications {
+  margin-top: 1.5rem;
+}
+
+.publications ol.bibliography {
+  margin-bottom: 0;
+}
+
+.publications ol.bibliography li {
+  margin-bottom: 26px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.publications ol.bibliography li .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+
+  .venue-badge,
+  a.btn {
+    margin: 0;
+    padding: 3px 10px 1px;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+  }
+
+  a.btn {
+    text-transform: uppercase;
+  }
+
+  .venue-badge {
+    border: 1px solid transparent;
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.post .social {
+  margin-top: 62px;
+
+  .contact-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 50px;
+    line-height: 1;
+  }
+}
+
+footer.sticky-bottom {
+  padding: 18px 0;
+  font-size: 0.8rem;
+
+  .container {
+    color: var(--muted-text-color);
+    text-align: left;
+  }
+}
